@@ -1,0 +1,17 @@
+import wollok.game.*
+import plataforma.*
+import bloque.*
+program ejemplo{
+  game.boardGround("background.png")
+  game.cellSize(5)
+  game.width(100)
+  game.height(220)
+  game.addVisualCharacter(plataforma)
+  game.addVisual(bloque)
+    
+  game.onCollideDo(plataforma, { elemento =>
+    elemento.colisionarCon(plataforma)
+  })
+  
+  game.start()
+}
