@@ -1,25 +1,38 @@
 import wollok.game.*
 import personaje.*
 import mapa.*
+import objetosAChocar.*
 
+
+const anchoJuego = 163
+//820 ancho
+//270 alto
 
 
 program EjemploJuego {
-    // game.boardGround("fondo1.png")
-    // game.boardGround()
+    // game.boardGround("fondo.png")
+    // game.ground("fondo.png")
     game.cellSize(5)
-    game.width(500)
-    game.height(70)
+    game.width(anchoJuego)
+    game.height(54)
     game.title("Pony, ponele que hace algo")
+
+    controladorDesierto.inicializar(anchoJuego)
+
+    controladorDesierto.desiertos().forEach({desierto => game.addVisual(desierto)})
+    game.addVisual(piedra1)
     
-    game.addVisual(desierto)
+    //game.addVisual(desierto)
     game.addVisual(pony)
-    keyboard.up().onPressDo({ if(pony.position().y() < game.height()-20) pony.moverArriba() })
+    keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
     keyboard.down().onPressDo({if(pony.position().y() > 10) pony.moverAbajo() })
 
-    game.onTick(100, "movimiento", { desierto.avanzar(1)}) // lo use para crear el movimiento
+    game.onTick(50, "movimiento", { 
+                                controladorDesierto.avanzar(1,anchoJuego) 
+                                piedra1.avanzar(1)}) 
+
+    game.whenCollideDo(pony, {otro => game.removeTickEvent("movimiento") pony.morir() })
 
 
-            
     game.start()
 }
