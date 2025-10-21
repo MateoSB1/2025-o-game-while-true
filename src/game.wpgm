@@ -10,22 +10,20 @@ program ponyGame {
     game.cellSize(5)
     game.width(anchoJuego)
     game.height(alturaJuego)
-    game.title("Jueguito del ponyyyy")
+    game.title("Jueguito del ponyyyy") // esto lo podriamos sacar
     
 
-        // Inicializa el desierto
     controladorDesierto.inicializar(anchoJuego)
     controladorDesierto.desiertos().forEach({ desierto => 
         game.addVisual(desierto)
     })
     
-    // Configura el generador de obstáculos
+
     generadorObjetos.configurar(anchoJuego, alturaJuego)
     
-    // Agrega el personaje
+
     game.addVisual(pony)
     
-    // Controles del pony
     keyboard.up().onPressDo({ 
         if(pony.position().y() < game.height()-25) 
             pony.moverArriba() 
@@ -35,19 +33,17 @@ program ponyGame {
             pony.moverAbajo() 
     })
     
-    // Movimiento del desierto y obstáculos
     game.onTick(50, "movimiento", { 
         controladorDesierto.avanzar(1, anchoJuego)
         generadorObjetos.actualizarMovimiento(1)
     })
     
-    // Genera un nuevo obstáculo cada 2 segundos
+  
     game.onTick(2000, "generar obstaculo", {
         const nuevoObstaculo = generadorObjetos.generar()
         game.addVisual(nuevoObstaculo)
     })
     
-    // Detecta colisiones
     game.whenCollideDo(pony, { otro => 
         game.removeTickEvent("movimiento")
         game.removeTickEvent("generar obstaculo")

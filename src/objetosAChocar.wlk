@@ -10,7 +10,7 @@ class Colisionable {
         self.position(self.position().left(paso))
     }
 
-    method estaFueraDePantalla() {  // ✅ SIN parámetro
+    method estaFueraDePantalla() {
         return self.position().x() < -5
     }
 }
@@ -32,32 +32,39 @@ class Agua inherits Colisionable {
 }
 
 object generadorObjetos {
-    const tiposObstaculos = [Agua, Arbol, Piedra, Montania]
     const obstaculosActivos = []
-    
     var anchoJuego = 0
     var altoJuego = 0
-    
+    const posicionesSenderos = [5, 12, 19, 26, 33]
     method configurar(ancho, alto) {
         anchoJuego = ancho
         altoJuego = alto
     }
     
-    method anchoJuego() = anchoJuego
-    method altoJuego() = altoJuego
-    
     method generar() {
-        const tipoAleatorio = tiposObstaculos.anyOne()
-        const nuevoObstaculo = new tipoAleatorio(
-            position = self.posicionAleatoria()
-        )
+        const posicion = self.posicionAleatoria()
+        const nuevoObstaculo = self.crearObstaculoAleatorio(posicion)
+        
         obstaculosActivos.add(nuevoObstaculo)
         return nuevoObstaculo
     }
     
+    method crearObstaculoAleatorio(posicion) {
+        const tipo = (1..4).anyOne()
+        
+        return if (tipo == 1) 
+            new Arbol(position = posicion)
+        else if (tipo == 2)
+            new Piedra(position = posicion)
+        else if (tipo == 3)
+            new Montania(position = posicion)
+        else
+            new Agua(position = posicion)
+    }
+    
     method posicionAleatoria() {
         const x = anchoJuego + 5
-        const y = (10 .. altoJuego - 20).anyOne()
+        const y = posicionesSenderos.anyOne()
         return game.at(x, y)
     }
     
@@ -67,13 +74,15 @@ object generadorObjetos {
         obstaculosActivos.forEach({ obstaculo => 
             obstaculo.avanzar(paso)
         })
+        // tenemos un solo tick que lidera la batuta
+        // no se si esto nos puede traer problemas
         
         self.limpiarObstaculosFuera()
     }
 
     method limpiarObstaculosFuera() {
         const obstaculosFuera = obstaculosActivos.filter({ obstaculo => 
-            obstaculo.estaFueraDePantalla()  // ✅ Sin parámetro
+            obstaculo.estaFueraDePantalla()
         })
         
         obstaculosFuera.forEach({ obstaculo =>

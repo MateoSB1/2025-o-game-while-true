@@ -9,9 +9,10 @@ object pony {
     
     method moverArriba() {
         self.position(self.position().up(7))
+
     }
     method moverAbajo() {
-        self.position(self.position().down(7)) 
+        self.position(self.position().down(7))
     }
 
     method avanzar(paso) {
