@@ -1,32 +1,22 @@
 import wollok.game.*
-import mapa.*
 
-
-
-class Colisionable{
-    
-    method nombre() = "colisionable"   // valor por defecto (opcional)
-    method image() = self.nombre() + ".png" 
+class Colisionable {
     var property position
+    
+    method nombre() = "colisionable"
+    method image() = self.nombre() + ".png" 
 
     method avanzar(paso) {
         self.position(self.position().left(paso))
     }
 
-      method estaFueraDePantalla(anchoJuego) {
+    method estaFueraDePantalla() {  // ✅ SIN parámetro
         return self.position().x() < -5
-    }
-    
-    method posicionAleatoria() {
-        const x = (0..499).anyOne()  // Ancho de tu juego
-        const y = (10..50).anyOne()  // Rango vertical donde puede aparecer
-        return game.at(x, y)
     }
 }
 
 class Arbol inherits Colisionable {
     override method nombre() = "arbol" 
-
 }
 
 class Piedra inherits Colisionable {
@@ -35,26 +25,60 @@ class Piedra inherits Colisionable {
 
 class Montania inherits Colisionable {
     override method nombre() = "montania"
-
 }
 
 class Agua inherits Colisionable {
-
+    override method nombre() = "agua"
 }
 
-const piedra1 = new Piedra(position = game.at(game.xCenter()+200,5))
-
-object generadorObjetos{
-    const tiposObstaculos = [Agua,Arbol,Piedra,Montania]
+object generadorObjetos {
+    const tiposObstaculos = [Agua, Arbol, Piedra, Montania]
     const obstaculosActivos = []
-
-    method generar(){
+    
+    var anchoJuego = 0
+    var altoJuego = 0
+    
+    method configurar(ancho, alto) {
+        anchoJuego = ancho
+        altoJuego = alto
+    }
+    
+    method anchoJuego() = anchoJuego
+    method altoJuego() = altoJuego
+    
+    method generar() {
         const tipoAleatorio = tiposObstaculos.anyOne()
         const nuevoObstaculo = new tipoAleatorio(
             position = self.posicionAleatoria()
         )
+        obstaculosActivos.add(nuevoObstaculo)
+        return nuevoObstaculo
+    }
+    
+    method posicionAleatoria() {
+        const x = anchoJuego + 5
+        const y = (10 .. altoJuego - 20).anyOne()
+        return game.at(x, y)
+    }
+    
+    method obstaculos() = obstaculosActivos
+
+    method actualizarMovimiento(paso) {
+        obstaculosActivos.forEach({ obstaculo => 
+            obstaculo.avanzar(paso)
+        })
+        
+        self.limpiarObstaculosFuera()
+    }
+
+    method limpiarObstaculosFuera() {
+        const obstaculosFuera = obstaculosActivos.filter({ obstaculo => 
+            obstaculo.estaFueraDePantalla()  // ✅ Sin parámetro
+        })
+        
+        obstaculosFuera.forEach({ obstaculo =>
+            game.removeVisual(obstaculo)
+            obstaculosActivos.remove(obstaculo)
+        })
     }
 }
-
-
-

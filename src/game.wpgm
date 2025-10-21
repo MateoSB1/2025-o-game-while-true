@@ -2,17 +2,57 @@ import wollok.game.*
 import personaje.*
 import mapa.*
 import objetosAChocar.*
-import juego.*
 
-
-
+const anchoJuego = 163
+const alturaJuego = 54
 
 program ponyGame {
     game.cellSize(5)
     game.width(anchoJuego)
-    game.height(54)
+    game.height(alturaJuego)
     game.title("Jueguito del ponyyyy")
-    juego.empezar()
+    
+
+        // Inicializa el desierto
+    controladorDesierto.inicializar(anchoJuego)
+    controladorDesierto.desiertos().forEach({ desierto => 
+        game.addVisual(desierto)
+    })
+    
+    // Configura el generador de obstáculos
+    generadorObjetos.configurar(anchoJuego, alturaJuego)
+    
+    // Agrega el personaje
+    game.addVisual(pony)
+    
+    // Controles del pony
+    keyboard.up().onPressDo({ 
+        if(pony.position().y() < game.height()-25) 
+            pony.moverArriba() 
+    })
+    keyboard.down().onPressDo({
+        if(pony.position().y() > 10) 
+            pony.moverAbajo() 
+    })
+    
+    // Movimiento del desierto y obstáculos
+    game.onTick(50, "movimiento", { 
+        controladorDesierto.avanzar(1, anchoJuego)
+        generadorObjetos.actualizarMovimiento(1)
+    })
+    
+    // Genera un nuevo obstáculo cada 2 segundos
+    game.onTick(2000, "generar obstaculo", {
+        const nuevoObstaculo = generadorObjetos.generar()
+        game.addVisual(nuevoObstaculo)
+    })
+    
+    // Detecta colisiones
+    game.whenCollideDo(pony, { otro => 
+        game.removeTickEvent("movimiento")
+        game.removeTickEvent("generar obstaculo")
+        pony.morir()
+    })
     game.start()
 }
 
