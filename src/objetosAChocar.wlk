@@ -4,15 +4,17 @@ import mapa.*
 
 
 class Colisionable{
-    var property nombre
-    method nombre(name) {
-        nombre = name
-    } 
+    
+    method nombre() = "colisionable"   // valor por defecto (opcional)
     method image() = self.nombre() + ".png" 
     var property position
 
     method avanzar(paso) {
         self.position(self.position().left(paso))
+    }
+
+      method estaFueraDePantalla(anchoJuego) {
+        return self.position().x() < -5
     }
     
     method posicionAleatoria() {
@@ -27,15 +29,32 @@ class Arbol inherits Colisionable {
 
 }
 
-class Piedra inherits Colisionable() {
-    override method nombre() = "piedra" //preguntar como hacer
-
+class Piedra inherits Colisionable {
+    override method nombre() = "piedra"
 }
 
 class Montania inherits Colisionable {
-
     override method nombre() = "montania"
 
 }
 
-const piedra1 = new Piedra(nombre = "piedra", position = game.at(game.xCenter()+200,5))
+class Agua inherits Colisionable {
+
+}
+
+const piedra1 = new Piedra(position = game.at(game.xCenter()+200,5))
+
+object generadorObjetos{
+    const tiposObstaculos = [Agua,Arbol,Piedra,Montania]
+    const obstaculosActivos = []
+
+    method generar(){
+        const tipoAleatorio = tiposObstaculos.anyOne()
+        const nuevoObstaculo = new tipoAleatorio(
+            position = self.posicionAleatoria()
+        )
+    }
+}
+
+
+
