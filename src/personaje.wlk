@@ -1,4 +1,5 @@
 import wollok.game.*
+import juego.*
 
 
 object pony {
@@ -25,10 +26,13 @@ object pony {
         position = inicialPosition
     }
     
-    
+    // method colision() { //Preguntar a Tom por responsabilidades
+    //     game.whenCollideDo(self, { otro => 
+    //         juego.ejecutarChocar()
+    //     })
+    // }
 
     method morir() {
-        
         self.position(game.at(self.position().x(),game.height()-10)) //podriamos hacer que se vaya moviendo lentamente hasta llegar al cielo
         self.text()
     }

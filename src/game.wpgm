@@ -12,12 +12,19 @@ program ponyGame {
     game.height(alturaJuego)
     game.title("Jueguito del ponyyyy") // esto lo podriamos sacar
     
+    
     juego.inicializar()
-    juego.Empezar(30)
+    keyboard.enter().onPressDo({ juego.Empezar(1)}) 
+    // juego.Empezar(1)
     
 
     
 
     game.start()
 }
+
+
+
+
+
 

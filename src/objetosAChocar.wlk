@@ -75,7 +75,7 @@ object generadorObjetos {
     }
     
     method posicionAleatoria() {
-        const x = anchoJuego + 5
+        const x = anchoJuego
         const y = posicionesSenderos.anyOne()
         return game.at(x, y)
     }

@@ -1,3 +1,4 @@
+import wollok.mirror.*
 import wollok.game.*
 import personaje.*
 import mapa.*
@@ -5,65 +6,87 @@ import objetosAChocar.*
 
 const anchoJuego = 163
 const alturaJuego = 54
+const varGenerarColisionables = 30
+
+
 
 object juego {
     const velocidadPaso = 1
     var velocidad = velocidadPaso
+
+    var contadorPaso = 0
+    var contadorPasoGenerador = 1000
 
     method inicializar() {
         controladorDesierto.inicializar(anchoJuego)
         controladorDesierto.desiertos().forEach({ desierto => game.addVisual(desierto) })
 
         generadorObjetos.configurar(anchoJuego, alturaJuego)
-
         game.addVisual(pony)
         keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
-        
+
+        // pony.colision()
+        game.whenCollideDo(pony, { otro => 
+            self.ejecutarChocar()
+        })
+
     }
     method inicializarVelocidad() {
         velocidad = velocidadPaso
     }
 
     method Empezar(tiempoTick) {
-        generadorObjetos.limpiarTodo()
-
-
-        game.onTick(tiempoTick, "movimiento", { 
-            controladorDesierto.avanzar(1, anchoJuego)
-            generadorObjetos.actualizarMovimiento(1)
-        })
-
-        //hay que implementar que incremente la velocidad
-        // game.onTick(15000, "aumentadorVelocidad",{
-        //     velocidad = velocidad + 0.5
-            
-        // })
+        self.inicializarVelocidad()
         
-        self.generarObstaculos()
-        self.chocar()
+        game.onTick(1, "movimiento", { 
+            self.avanzar()
+
+        })        
+
+    }
+
+    method avanzar() {
+        controladorDesierto.avanzar(velocidad, anchoJuego)
+        generadorObjetos.actualizarMovimiento(velocidad)
+
+        const posicionInstant = pony.position()
+        game.removeVisual(pony)
+        game.addVisual(pony)
+
+        contadorPaso = contadorPaso + 1
+        contadorPasoGenerador = contadorPasoGenerador + 1
+
+        if(contadorPasoGenerador  > varGenerarColisionables){
+            self.generarObstaculos()
+            contadorPasoGenerador = 0
+        }
+        if(contadorPaso >= 1000){
+            velocidad = velocidad + 0.1
+            contadorPaso = 0
+        }
     }
 
     method generarObstaculos() {
-            game.onTick(1800, "generar obstaculo", {
-            const nuevoObstaculo = generadorObjetos.generar()
-            nuevoObstaculo.forEach({obstaculo => game.addVisual(obstaculo)})
-        })
+        const nuevoObstaculo = generadorObjetos.generar()
+        nuevoObstaculo.forEach({obstaculo => game.addVisual(obstaculo)})
     }
-    method chocar() {
-        game.whenCollideDo(pony, { otro => 
-            self.ejecutarChocar()
-        })
-    }
+    
 
     method ejecutarChocar() {
         game.removeTickEvent("movimiento")
         game.removeTickEvent("generar obstaculo")
         pony.morir()
-    
-        keyboard.space().onPressDo({pony.reposicionar() self.Empezar(30)  }) //revisar pq acelera cada vez que se toca la tecla
 
-    }
-
-    
+        if(pony.position().y() >= game.height()-10){ //consultar...
+            keyboard.space().onPressDo({
+                pony.reposicionar() 
+                generadorObjetos.limpiarTodo()
+                game.removeTickEvent("movimiento")
+                game.removeTickEvent("generar obstaculo")
+                game.removeTickEvent("") 
+                self.Empezar(1)
+            }) //no se puede tocar muchas veces mientras se esta jugando
+        }
+    }   
 }
