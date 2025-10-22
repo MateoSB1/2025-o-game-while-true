@@ -29,7 +29,7 @@ object controladorDesierto{
         desiertos.add(desierto2)
     }
     method desiertos() = desiertos
-    method avanzar(paso,anchoJuego){
+    method avanzar(paso, anchoJuego){
         desiertos.forEach({desierto => desierto.avanzar(paso)
         if(desierto.estaFueraDePantalla(anchoJuego)){
             desierto.reposicionarAlFinal(anchoJuego)

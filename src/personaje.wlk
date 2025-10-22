@@ -2,7 +2,8 @@ import wollok.game.*
 
 
 object pony {
-    var property position = game.at(game.xCenter()+50,5)
+    const inicialPosition = game.at(game.xCenter()+50,5)
+    var property position = inicialPosition
     method nombre() = "pony"
     method image() = self.nombre() + "1" + ".png"
 
@@ -20,10 +21,23 @@ object pony {
       
     }
 
+    method reposicionar() {
+        position = inicialPosition
+    }
+    
+    
+
     method morir() {
-        game.say(self, "Moriste")
-        game.schedule(1000, { => game.removeVisual(self)})
+        
+        self.position(game.at(self.position().x(),game.height()-10)) //podriamos hacer que se vaya moviendo lentamente hasta llegar al cielo
+        self.text()
     }
 
+    method text() {
+        if(self.position().y() >= game.height()-10){
+            return "Perdiste"
+        }
+        return ""
+    }
 
 }

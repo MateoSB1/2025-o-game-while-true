@@ -25,10 +25,15 @@ class Piedra inherits Colisionable {
 
 class Montania inherits Colisionable {
     override method nombre() = "montania"
+
 }
 
 class Agua inherits Colisionable {
     override method nombre() = "agua"
+}
+
+class Invisible inherits Colisionable {
+    
 }
 
 object generadorObjetos {
@@ -41,11 +46,16 @@ object generadorObjetos {
         altoJuego = alto
     }
     
+    method text() = "soy Montania"
+
     method generar() {
         const posicion = self.posicionAleatoria()
         const nuevoObstaculo = self.crearObstaculoAleatorio(posicion)
-        
-        obstaculosActivos.add(nuevoObstaculo)
+        // if(nuevoObstaculo.className().equals(Montania)){
+        //     console.println("Colisionaste con un árbol ")
+
+        // }
+        nuevoObstaculo.forEach({obstaculo => obstaculosActivos.add(obstaculo)})
         return nuevoObstaculo
     }
     
@@ -53,13 +63,15 @@ object generadorObjetos {
         const tipo = (1..4).anyOne()
         
         return if (tipo == 1) 
-            new Arbol(position = posicion)
+            [new Arbol(position = posicion)]
         else if (tipo == 2)
-            new Piedra(position = posicion)
-        else if (tipo == 3)
-            new Montania(position = posicion)
+            [new Piedra(position = posicion)]
+        else if (tipo == 3){
+            [new Invisible(position = game.at(posicion.x(),posicion.y()+7)),
+            new Montania(position = posicion)]
+        }
         else
-            new Agua(position = posicion)
+            [new Agua(position = posicion)]
     }
     
     method posicionAleatoria() {
@@ -90,4 +102,13 @@ object generadorObjetos {
             obstaculosActivos.remove(obstaculo)
         })
     }
+
+    method limpiarTodo() {
+        obstaculosActivos.forEach({obstaculo => 
+            game.removeVisual(obstaculo)
+            obstaculosActivos.remove(obstaculo)})
+    }
+
+    
 }
+
