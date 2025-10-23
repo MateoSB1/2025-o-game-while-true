@@ -35,6 +35,9 @@ class Agua inherits Colisionable {
 class Invisible inherits Colisionable {
     
 }
+class Herradura inherits Colisionable{
+    
+}
 
 object generadorObjetos {
     const obstaculosActivos = []
