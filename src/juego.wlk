@@ -27,10 +27,11 @@ object juego {
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
 
         // pony.colision()
-        game.whenCollideDo(pony, { otro => 
-            self.ejecutarChocar()
+        game.whenCollideDo(pony, { 
+            otro => self.ejecutarChocar()
         })
-
+        // Aca hay que hacer una modificacion, para poner objetos colisionables recolectables y 
+        // no muera en el proceso. 
     }
     method inicializarVelocidad() {
         velocidad = velocidadPaso
@@ -38,21 +39,18 @@ object juego {
 
     method Empezar(tiempoTick) {
         self.inicializarVelocidad()
-        
-        game.onTick(1, "movimiento", { 
-            self.avanzar()
-
-        })        
-
+        game.onTick(1, "movimiento", { self.avanzar()})        
     }
 
     method avanzar() {
         controladorDesierto.avanzar(velocidad, anchoJuego)
         generadorObjetos.actualizarMovimiento(velocidad)
-
+          
+        // Esto lo tendriamos que poner en el pony
         const posicionInstant = pony.position()
         game.removeVisual(pony)
         game.addVisual(pony)
+        // 
 
         contadorPaso = contadorPaso + 1
         contadorPasoGenerador = contadorPasoGenerador + 1
@@ -75,7 +73,6 @@ object juego {
 
     method ejecutarChocar() {
         game.removeTickEvent("movimiento")
-        game.removeTickEvent("generar obstaculo")
         pony.morir()
 
         if(pony.position().y() >= game.height()-10){ //consultar...
@@ -83,8 +80,6 @@ object juego {
                 pony.reposicionar() 
                 generadorObjetos.limpiarTodo()
                 game.removeTickEvent("movimiento")
-                game.removeTickEvent("generar obstaculo")
-                game.removeTickEvent("") 
                 self.Empezar(1)
             }) //no se puede tocar muchas veces mientras se esta jugando
         }
