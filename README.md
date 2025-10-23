@@ -5,4 +5,5 @@
 ## Juego del pony (o personaje a elegir)
 
 **Diagrama de Clases:**
-![Diagrama de Clases](assets/DiagramaDeClases.jpg)
+<br>
+<img src="assets/DiagramaDeClases.jpg" alt="Diagrama de Clases" width="500">
