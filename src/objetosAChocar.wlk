@@ -68,7 +68,7 @@ object generadorObjetos {
             [new Invisible(position = game.at(posicion.x(),posicion.y()+7)),
             new Montania(position = posicion)]
         }
-        else (tipo == 4){
+        else {
             [new Agua(position = posicion)]
         }
         //else [new Herradura(position=posicion)]
