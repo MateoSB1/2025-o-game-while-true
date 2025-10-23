@@ -46,8 +46,6 @@ object generadorObjetos {
         altoJuego = alto
     }
     
-    method text() = "soy Montania"
-
     method generar() {
         const posicion = self.posicionAleatoria()
         const nuevoObstaculo = self.crearObstaculoAleatorio(posicion)
@@ -70,8 +68,10 @@ object generadorObjetos {
             [new Invisible(position = game.at(posicion.x(),posicion.y()+7)),
             new Montania(position = posicion)]
         }
-        else
+        else (tipo == 4){
             [new Agua(position = posicion)]
+        }
+        //else [new Herradura(position=posicion)]
     }
     
     method posicionAleatoria() {
