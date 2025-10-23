@@ -11,11 +11,11 @@ const varGenerarColisionables = 30
 
 
 object juego {
-    const velocidadPaso = 1
+    const velocidadPaso = 0.7
     var velocidad = velocidadPaso
 
     var contadorPaso = 0
-    var contadorPasoGenerador = 1000
+    var contadorPasoGenerador = 30
 
     method inicializar() {
         controladorDesierto.inicializar(anchoJuego)
@@ -57,11 +57,11 @@ object juego {
         contadorPaso = contadorPaso + 1
         contadorPasoGenerador = contadorPasoGenerador + 1
 
-        if(contadorPasoGenerador  > varGenerarColisionables){
+        if(contadorPasoGenerador  >= varGenerarColisionables){
             self.generarObstaculos()
             contadorPasoGenerador = 0
         }
-        if(contadorPaso >= 1000){
+        if(contadorPaso >= 2000 && velocidad < 1.5){
             velocidad = velocidad + 0.1
             contadorPaso = 0
         }
