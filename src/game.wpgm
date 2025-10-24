@@ -10,12 +10,10 @@ program ponyGame {
     game.cellSize(5)
     game.width(anchoJuego)
     game.height(alturaJuego)
-    game.title("Jueguito del ponyyyy") // esto lo podriamos sacar
+    game.title("Jueguito del pony") // esto lo podriamos sacar
     
     
     juego.inicializar()
-    keyboard.enter().onPressDo({ juego.Empezar(1)}) 
-    // juego.Empezar(1)
     
 
     

@@ -13,6 +13,7 @@ const varGenerarColisionables = 30
 object juego {
     const velocidadPaso = 0.7
     var velocidad = velocidadPaso
+    var comenzoAAvanzar = 0 //Se usa para desactivar el espacio de comenzar a jugar
 
     var contadorPaso = 0
     var contadorPasoGenerador = 30
@@ -26,19 +27,27 @@ object juego {
         keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
 
-        // pony.colision()
-        game.whenCollideDo(pony, { 
-            otro => self.ejecutarChocar()
-        })
+
+        keyboard.space().onPressDo({ self.comprobarEnterInicio() self.reiniciarJuego()}) 
+
+        game.whenCollideDo(pony, { otro => self.ejecutarChocar()})
         // Aca hay que hacer una modificacion, para poner objetos colisionables recolectables y 
         // no muera en el proceso. 
     }
+
+    method comprobarEnterInicio() {
+        if(comenzoAAvanzar == 0){
+            self.Empezar(1)
+        }
+    }
+
     method inicializarVelocidad() {
         velocidad = velocidadPaso
     }
 
     method Empezar(tiempoTick) {
         self.inicializarVelocidad()
+        comenzoAAvanzar = 1
         game.onTick(1, "movimiento", { self.avanzar()})        
     }
 
@@ -50,7 +59,6 @@ object juego {
         const posicionInstant = pony.position()
         game.removeVisual(pony)
         game.addVisual(pony)
-        // 
 
         contadorPaso = contadorPaso + 1
         contadorPasoGenerador = contadorPasoGenerador + 1
@@ -74,14 +82,16 @@ object juego {
     method ejecutarChocar() {
         game.removeTickEvent("movimiento")
         pony.morir()
-
-        if(pony.position().y() >= game.height()-10){ //consultar...
-            keyboard.space().onPressDo({
-                pony.reposicionar() 
-                generadorObjetos.limpiarTodo()
-                game.removeTickEvent("movimiento")
-                self.Empezar(1)
-            }) //no se puede tocar muchas veces mientras se esta jugando
-        }
     }   
-}
+
+    method reiniciarJuego() {
+        if(pony.position().y() >= game.height()-10){ 
+            pony.reposicionar() 
+            generadorObjetos.limpiarTodo()
+            game.removeTickEvent("movimiento")
+            self.Empezar(1)
+        }
+    }
+    
+} 
+
