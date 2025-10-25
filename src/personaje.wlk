@@ -44,4 +44,12 @@ object pony {
         return ""
     }
 
+    method sumarObejeto(objeto) {
+
+    }
+    method restarObjeto(objeto) {
+
+    }
+   
+
 }

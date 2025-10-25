@@ -1,4 +1,5 @@
 import wollok.game.*
+import juego.*
 
 class Colisionable {
     var property position
@@ -36,8 +37,24 @@ class Invisible inherits Colisionable {
     
 }
 class Herradura inherits Colisionable{
+    override method nombre() = "herradura"
+
     
 }
+
+class Manzana inherits Colisionable {
+    override method nombre() = "manzana"
+
+    method text(cantidadManzanas) = "10"
+
+}
+
+const manzanaMostrar = new Manzana(position = game.at(game.width() , alturaJuego -8))
+const herraduraMostrar = new Herradura(position = game.at(game.width() +10 , alturaJuego -8))
+
+
+
+
 
 object generadorObjetos {
     const obstaculosActivos = []

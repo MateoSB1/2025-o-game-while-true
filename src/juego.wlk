@@ -30,6 +30,8 @@ object juego {
 
         keyboard.space().onPressDo({ self.comprobarEnterInicio() self.reiniciarJuego()}) 
 
+        self.manejarObjetosColeccionables()
+
         game.whenCollideDo(pony, { otro => self.ejecutarChocar()})
         // Aca hay que hacer una modificacion, para poner objetos colisionables recolectables y 
         // no muera en el proceso. 
@@ -93,5 +95,11 @@ object juego {
         }
     }
     
+
+    method manejarObjetosColeccionables(){
+        game.addVisual(manzanaMostrar)
+        game.addVisual(herraduraMostrar)
+    }
+
 } 
 
