@@ -7,17 +7,10 @@ import juego.*
 
 
 program ponyGame {
-    game.cellSize(5)
+    game.cellSize(celda)
     game.width(anchoJuego)
     game.height(alturaJuego)
-    game.title("Jueguito del pony") // esto lo podriamos sacar
-    
-    
     juego.inicializar()
-    
-
-    
-
     game.start()
 }
 

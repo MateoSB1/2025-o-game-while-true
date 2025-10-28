@@ -3,38 +3,38 @@ import wollok.game.*
 import personaje.*
 import mapa.*
 import objetosAChocar.*
+import contadores.*
 
 const anchoJuego = 163
 const alturaJuego = 54
-const varGenerarColisionables = 30
+const celda = 5
+const posicionesSenderos = [5, 12, 19, 26, 33]
 
+const varGenerarColisionables = 25
 
 
 object juego {
     const velocidadPaso = 0.7
-    var velocidad = velocidadPaso
-    var comenzoAAvanzar = 0 //Se usa para desactivar el espacio de comenzar a jugar
 
+    var velocidad = velocidadPaso
+    var comenzoAAvanzar = 0 
     var contadorPaso = 0
     var contadorPasoGenerador = 30
 
     method inicializar() {
-        controladorDesierto.inicializar(anchoJuego)
-        controladorDesierto.desiertos().forEach({ desierto => game.addVisual(desierto) })
+        
+        controladorMapa.inicializar(anchoJuego)
+        controladorMapa.desiertos().forEach({ desierto => game.addVisual(desierto) })
 
-        generadorObjetos.configurar(anchoJuego, alturaJuego)
         game.addVisual(pony)
+        game.addVisual(contadorManzanas)
+        game.addVisual(contadorHerraduras)
+
         keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
-
-
         keyboard.space().onPressDo({ self.comprobarEnterInicio() self.reiniciarJuego()}) 
 
-        self.manejarObjetosColeccionables()
-
-        game.whenCollideDo(pony, { otro => self.ejecutarChocar()})
-        // Aca hay que hacer una modificacion, para poner objetos colisionables recolectables y 
-        // no muera en el proceso. 
+        game.whenCollideDo(pony, { otro => self.ejecutarChocar(otro)})
     }
 
     method comprobarEnterInicio() {
@@ -43,9 +43,7 @@ object juego {
         }
     }
 
-    method inicializarVelocidad() {
-        velocidad = velocidadPaso
-    }
+    method inicializarVelocidad() {velocidad = velocidadPaso}
 
     method Empezar(tiempoTick) {
         self.inicializarVelocidad()
@@ -54,13 +52,18 @@ object juego {
     }
 
     method avanzar() {
-        controladorDesierto.avanzar(velocidad, anchoJuego)
+        controladorMapa.avanzar(velocidad, anchoJuego)
         generadorObjetos.actualizarMovimiento(velocidad)
-          
-        // Esto lo tendriamos que poner en el pony
-        const posicionInstant = pony.position()
+
         game.removeVisual(pony)
         game.addVisual(pony)
+
+        game.removeVisual(contadorManzanas)
+        game.addVisual(contadorManzanas)
+
+        game.removeVisual(contadorHerraduras)
+        game.addVisual(contadorHerraduras)
+
 
         contadorPaso = contadorPaso + 1
         contadorPasoGenerador = contadorPasoGenerador + 1
@@ -81,25 +84,25 @@ object juego {
     }
     
 
-    method ejecutarChocar() {
-        game.removeTickEvent("movimiento")
-        pony.morir()
+    method ejecutarChocar(objeto) {
+        if(!objeto.coleccionable()){
+            game.removeTickEvent("movimiento")
+            pony.morir()
+        }
+        else{
+            pony.contarColeccionable(objeto)
+            game.removeVisual(objeto)
+        }
     }   
-
     method reiniciarJuego() {
         if(pony.position().y() >= game.height()-10){ 
+            pony.reiniciarManzanas()
+            pony.reiniciarHerraduras()
             pony.reposicionar() 
             generadorObjetos.limpiarTodo()
             game.removeTickEvent("movimiento")
             self.Empezar(1)
         }
     }
-    
-
-    method manejarObjetosColeccionables(){
-        game.addVisual(manzanaMostrar)
-        game.addVisual(herraduraMostrar)
-    }
-
 } 
 
