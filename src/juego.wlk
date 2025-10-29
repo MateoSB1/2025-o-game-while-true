@@ -4,6 +4,7 @@ import personaje.*
 import mapa.*
 import objetosAChocar.*
 import contadores.*
+import pantalla.*
 
 const anchoJuego = 163
 const alturaJuego = 54
@@ -26,9 +27,10 @@ object juego {
         controladorMapa.inicializar(anchoJuego)
         controladorMapa.desiertos().forEach({ desierto => game.addVisual(desierto) })
 
-        game.addVisual(pony)
+        game.addVisual(pantallaInicio)
         game.addVisual(contadorManzanas)
         game.addVisual(contadorHerraduras)
+
 
         keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
@@ -46,6 +48,9 @@ object juego {
     method inicializarVelocidad() {velocidad = velocidadPaso}
 
     method Empezar(tiempoTick) {
+        game.addVisual(pony)
+        game.removeVisual(pantallaFinal)
+        game.removeVisual(pantallaInicio)
         self.inicializarVelocidad()
         comenzoAAvanzar = 1
         game.onTick(1, "movimiento", { self.avanzar()})        
@@ -88,6 +93,8 @@ object juego {
         if(!objeto.coleccionable()){
             game.removeTickEvent("movimiento")
             pony.morir()
+            game.addVisual(pantallaFinal)
+            game.removeVisual(pony)
         }
         else{
             pony.contarColeccionable(objeto)
@@ -105,4 +112,3 @@ object juego {
         }
     }
 } 
-
