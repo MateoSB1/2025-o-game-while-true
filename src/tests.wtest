@@ -1,0 +1,81 @@
+import objetosAChocar.*
+import wollok.game.*
+import personaje.pony
+import juego.juego
+
+describe "Tests del Pony" {
+    test "recoger objetos" {
+        pony.sumarManzanas()
+        pony.sumarHerraduras()
+        pony.sumarManzanas()
+        assert.equals(2, pony.cantidadManzanas())
+        assert.equals(1, pony.cantidadHerraduras())
+    }
+    test "calcular puntuación" {
+        pony.sumarManzanas()
+        pony.sumarManzanas()
+        pony.sumarHerraduras()
+        assert.equals(5, pony.puntuacion())
+    }
+    test "avanzar" {
+        pony.position(game.at(10, 20))
+        pony.avanzar(15)
+        assert.equals(25, pony.position().x())
+        assert.equals(20, pony.position().y())
+    }
+    test "reposicionar lleva al lugar inicial" {
+        const inicial = game.at(game.xCenter() + 50, 5)
+        pony.position(game.at(200, 200))   
+        pony.reposicionar()                
+        assert.equals(inicial, pony.position())
+    }
+    test "mover arriba" {
+        pony.moverArriba()
+        assert.equals(12, pony.position().y())
+    }
+    test "mover abajo" {
+        pony.moverAbajo()
+        assert.equals(-2, pony.position().y())
+    }
+}
+describe "Colisiones" {
+
+  test "chocar una manzana suma 1 al contador de manzanas" {
+    const manzana = new Manzana(nombre = "manzana", position = game.at(0,0))
+    juego.ejecutarChocar(manzana)
+
+    assert.equals(1, pony.cantidadManzanas())
+    assert.equals(0, pony.cantidadHerraduras())
+  }
+
+  test "chocar una herradura suma 1 al contador de herraduras" {
+    const herradura = new Herradura(nombre = "herradura", position = game.at(0,0))
+    juego.ejecutarChocar(herradura)
+
+    assert.equals(0, pony.cantidadManzanas())
+    assert.equals(1, pony.cantidadHerraduras())
+  }
+  test "chocar un objeto no coleccionable hace morir al pony y no suma contadores" {
+    const piedra = new Colisionable(nombre = "piedra", position = game.at(0,0))
+
+    juego.ejecutarChocar(piedra)
+
+    assert.equals(game.height() - 10, pony.position().y())
+    assert.equals(0, pony.cantidadManzanas())
+    assert.equals(0, pony.cantidadHerraduras())
+  }
+
+  test "tras morir, reiniciarJuego devuelve pony al inicio y pone contadores en 0" {
+    const obstaculo = new Colisionable(nombre = "arbol", position = game.at(0,0))
+    pony.position(game.at(10, 10))
+    pony.sumarManzanas()
+    pony.sumarHerraduras()
+    juego.ejecutarChocar(obstaculo)
+
+    juego.reiniciarJuego()
+
+    assert.equals(game.at(game.xCenter() + 50, 5), pony.position())
+    assert.equals(0, pony.cantidadManzanas())
+    assert.equals(0, pony.cantidadHerraduras())
+  }
+}
