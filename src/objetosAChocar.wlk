@@ -1,6 +1,7 @@
 import wollok.game.*
 import juego.*
 import personaje.*
+import generadores.*
 class Colisionable {
     var property position
     var property  nombre  
@@ -24,6 +25,15 @@ class Manzana inherits Colisionable{
 
 object generadorObjetos {
     const obstaculosActivos = []
+        const generadores = [
+        generadorArbol,
+        generadorPiedra,
+        generadorMontania,
+        generadorAgua,
+        generadorManzana,
+        generadorHerradura
+    ]
+    // Si queremos modificar las probabilidades debemos poner mas generadores
     method generar() {
         const posicion = self.posicionAleatoria()
         const nuevoObstaculo = self.crearObstaculoAleatorio(posicion)
@@ -31,26 +41,9 @@ object generadorObjetos {
         return nuevoObstaculo
     }
     
-    method crearObstaculoAleatorio(posicion) {
-        const tipo = (1..6).anyOne()
-        
-        return if (tipo == 1) 
-            [new Colisionable(nombre = "arbol",position = posicion)]
-        else if (tipo == 2)
-            [new Colisionable(nombre="piedra",position = posicion)]
-        else if (tipo == 3){
-            [new Colisionable(nombre = "colisionable",position = game.at(posicion.x(),posicion.y()+7)),
-            new Colisionable(nombre = "montania",position = posicion)]
-        }
-        else if (tipo == 4){
-            [new Colisionable(nombre = "agua",position = posicion)]
-        }
-        else if (tipo == 5){
-            [new Manzana(nombre = "manzana",position = posicion)]
-        }
-        else {
-            [new Herradura(nombre="herradura",position = posicion)]
-        }
+   method crearObstaculoAleatorio(posicion) {
+        const generadorElegido = generadores.anyOne()
+        return generadorElegido.generar(posicion)
     }
     
     method posicionAleatoria() {
