@@ -2,9 +2,9 @@ import wollok.game.*
 import juego.* 
 import personaje.*
 class Pantalla{
-    method position() = game.at((anchoJuego / 2  )-20, alturaJuego / 2)
+    method position() = game.at((anchoJuego / 2)-20, alturaJuego / 2)
     method text () = "PRESIONE ESPACIO PARA JUGAR"
-    method textColor() = "FFFF00"
+    method textColor() = "9E6936"
 }
 object pantallaInicio inherits Pantalla {
     method image() = "intro.png" 
@@ -14,5 +14,12 @@ object pantallaInicio inherits Pantalla {
 }
 
 object pantallaFinal inherits Pantalla{
-    override method text() = "GAME OVER\nPUNTUACION: " + pony.puntuacion().toString()    
+    method image() = "gameOver.png"
+    override method text() = "" 
+    override method position() = game.at((anchoJuego / 2  )-55, (alturaJuego / 5)-6)
+}
+
+object pantallaPuntuacion inherits Pantalla{
+    override method text()  = "PUNTUACION: " + pony.puntuacion().toString()
+    override method position() = game.at((anchoJuego / 2 )-16, (alturaJuego / 2)-7)
 }

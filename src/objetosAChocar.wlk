@@ -5,15 +5,25 @@ import generadores.*
 class Colisionable {
     var property position
     var property  nombre  
-
+    var property nombreSonido = ""
+    
+    //const sonido = game.sound(nombreSonido)
+    const volumenCant = 0
+    const sonido = self.configurarSonido()    
     method coleccionable () = false
     method image() = self.nombre() + ".png" 
     method avanzar(paso) {self.position(self.position().left(paso))}
     method estaFueraDePantalla() {return self.position().x() < -5}
-    
+    method configurarSonido() {
+        const audio = game.sound(nombreSonido)
+        audio.volume(volumenCant)  // Usar volume() y configurar aquí
+        return audio
+    }
+    method play() {sonido.play()}
+    //method volume(volumenCant){sonido.volumen(volumenCant)}
+    method stop() {sonido.stop()}
     
 }
-
 
 class Herradura inherits Colisionable{
     override  method coleccionable() = true
@@ -29,10 +39,19 @@ object generadorObjetos {
     const obstaculosActivos = []
         const generadores = [
         generadorArbol,
+        generadorArbol,
+        generadorArbol,
+        generadorPiedra,
+        generadorPiedra,
         generadorPiedra,
         generadorMontania,
+        generadorMontania,
+        generadorMontania,
+        generadorAgua,
+        generadorAgua,
         generadorAgua,
         generadorManzana,
+        generadorHerradura,
         generadorHerradura
     ]
     // Si queremos modificar las probabilidades debemos poner mas generadores

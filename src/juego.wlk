@@ -16,17 +16,19 @@ const varGenerarColisionables = 25
 
 object juego {
     const velocidadPaso = 0.7
-
+    const sonidoAmbiente = game.sound("ambiente_sound.wav")
+    
     var velocidad = velocidadPaso
     var comenzoAAvanzar = 0 
     var contadorPaso = 0
     var contadorPasoGenerador = 30
 
     method inicializar() {
-        
+        sonidoAmbiente.volume(0.2)
         controladorMapa.inicializar(anchoJuego)
         controladorMapa.desiertos().forEach({ desierto => game.addVisual(desierto) })
-
+        self.play()
+        self.loop()
         game.addVisual(pantallaInicio)
         game.addVisual(contadorManzanas)
         game.addVisual(contadorHerraduras)
@@ -48,8 +50,11 @@ object juego {
     method inicializarVelocidad() {velocidad = velocidadPaso}
 
     method Empezar(tiempoTick) {
+        pony.play()
+        pony.loop()
         game.addVisual(pony)
         game.removeVisual(pantallaFinal)
+        game.removeVisual(pantallaPuntuacion)
         game.removeVisual(pantallaInicio)
         self.inicializarVelocidad()
         comenzoAAvanzar = 1
@@ -90,16 +95,23 @@ object juego {
     
 
     method ejecutarChocar(objeto) {
+        objeto.play()
+        
         if(!objeto.coleccionable()){
-            game.removeTickEvent("movimiento")
             pony.morir()
+            game.removeTickEvent("movimiento")
             game.addVisual(pantallaFinal)
+            game.addVisual(pantallaPuntuacion)
             game.removeVisual(pony)
+            pony.stop()
         }
         else{
             pony.contarColeccionable(objeto)
             game.removeVisual(objeto)
+
         }
+        game.schedule(1200, {objeto.stop()})
+
     }   
     method reiniciarJuego() {
         if(pony.position().y() >= game.height()-10){ 
@@ -110,4 +122,9 @@ object juego {
             self.Empezar(1)
         }
     }
+    method play() { sonidoAmbiente.play() }
+    method stop() { sonidoAmbiente.stop() }
+    method loop() {sonidoAmbiente.shouldLoop(true)}
+
+
 } 
