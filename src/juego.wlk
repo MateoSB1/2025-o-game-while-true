@@ -103,8 +103,7 @@ object juego {
     }   
     method reiniciarJuego() {
         if(pony.position().y() >= game.height()-10){ 
-            pony.reiniciarManzanas()
-            pony.reiniciarHerraduras()
+            pony.reiniciarItems()
             pony.reposicionar() 
             generadorObjetos.limpiarTodo()
             game.removeTickEvent("movimiento")

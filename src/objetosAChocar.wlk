@@ -10,6 +10,8 @@ class Colisionable {
     method image() = self.nombre() + ".png" 
     method avanzar(paso) {self.position(self.position().left(paso))}
     method estaFueraDePantalla() {return self.position().x() < -5}
+    
+    
 }
 
 

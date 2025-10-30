@@ -24,8 +24,7 @@ object pony {
     
     method sumarManzanas() {cantidadManzanas += 1}
     method sumarHerraduras() {cantidadHerraduras += 1}
-    method reiniciarHerraduras(){cantidadHerraduras = 0 }
-    method reiniciarManzanas(){cantidadManzanas = 0}
+    method reiniciarItems(){cantidadHerraduras = 0 cantidadManzanas = 0}
 
     method puntuacion() = (cantidadManzanas * 2) + cantidadHerraduras
 
