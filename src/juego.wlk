@@ -33,10 +33,9 @@ object juego {
         game.addVisual(contadorManzanas)
         game.addVisual(contadorHerraduras)
 
-
+        keyboard.space().onPressDo({ self.comprobarEnterInicio() self.reiniciarJuego()}) 
         keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
-        keyboard.space().onPressDo({ self.comprobarEnterInicio() self.reiniciarJuego()}) 
 
         game.whenCollideDo(pony, { otro => self.ejecutarChocar(otro)})
     }
@@ -82,7 +81,7 @@ object juego {
             self.generarObstaculos()
             contadorPasoGenerador = 0
         }
-        if(contadorPaso >= 2000 && velocidad < 1.5){
+        if(contadorPaso >= 2000 && velocidad < 1.3){
             velocidad = velocidad + 0.1
             contadorPaso = 0
         }
