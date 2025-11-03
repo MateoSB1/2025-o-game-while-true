@@ -2,6 +2,7 @@ import objetosAChocar.*
 import wollok.game.*
 import personaje.pony
 import juego.juego
+import generadores.*
 
 describe "Tests del Pony" {
     test "recoger objetos" {
@@ -57,7 +58,7 @@ describe "Colisiones" {
   }
   test "chocar un objeto no coleccionable hace morir al pony y no suma contadores" {
     const piedra = new Colisionable(nombre = "piedra", position = game.at(0,0))
-
+    pony.play()
     juego.ejecutarChocar(piedra)
 
     assert.equals(game.height() - 10, pony.position().y())
@@ -67,6 +68,7 @@ describe "Colisiones" {
 
   test "tras morir, reiniciarJuego devuelve pony al inicio y pone contadores en 0" {
     const obstaculo = new Colisionable(nombre = "arbol", position = game.at(0,0))
+    pony.play()
     pony.position(game.at(10, 10))
     pony.sumarManzanas()
     pony.sumarHerraduras()
@@ -77,5 +79,16 @@ describe "Colisiones" {
     assert.equals(game.at(game.xCenter() + 50, 5), pony.position())
     assert.equals(0, pony.cantidadManzanas())
     assert.equals(0, pony.cantidadHerraduras())
+  }
+  test "al chocar coleccionable, desaparece del mapa" {
+    pony.play()
+    const m = new Manzana(nombre="manzana", position=game.at(0,0))
+    juego.ejecutarChocar(m)
+    assert.notThat(generadorObjetos.obstaculos().contains(m))
+  }
+  test "generar agrega objetos a la lista de obstáculos" {
+    const cantidadInicial = generadorObjetos.obstaculos().size()
+    generadorObjetos.generar()
+    assert.that(generadorObjetos.obstaculos().size() > cantidadInicial)
   }
 }
