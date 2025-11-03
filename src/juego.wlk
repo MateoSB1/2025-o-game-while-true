@@ -51,6 +51,7 @@ object juego {
     method Empezar(tiempoTick) {
         pony.play()
         pony.loop()
+        pony.perdi(false)
         game.addVisual(pony)
         game.removeVisual(pantallaFinal)
         game.removeVisual(pantallaPuntuacion)
@@ -98,6 +99,7 @@ object juego {
         
         if(!objeto.coleccionable()){
             pony.morir()
+            pony.perdi(true) 
             game.removeTickEvent("movimiento")
             game.addVisual(pantallaFinal)
             game.addVisual(pantallaPuntuacion)
@@ -113,7 +115,7 @@ object juego {
 
     }   
     method reiniciarJuego() {
-        if(pony.position().y() >= game.height()-10){ 
+        if(pony.position().y() >= game.height()-10 or pony.perdi()){ 
             pony.reiniciarItems()
             pony.reposicionar() 
             generadorObjetos.limpiarTodo()

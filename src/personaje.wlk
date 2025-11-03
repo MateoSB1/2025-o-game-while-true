@@ -10,6 +10,12 @@ object pony {
     var property cantidadHerraduras = 0
     const nombreSonido = "horse_sound.mp3"
 
+    var vivo = false
+    method perdi(estado) {
+        vivo = estado
+    }
+    method perdi() = vivo
+
     method nombre() = "pony"
     // method image() = self.nombre() + "1" + ".png"
     method image() = self.nombre() + "2" + ".gif"
@@ -23,6 +29,7 @@ object pony {
     method morir() {
         self.position(game.at(self.position().x(),game.height()-10))
     }
+
     
     method sumarManzanas() {cantidadManzanas += 1}
     method sumarHerraduras() {cantidadHerraduras += 1}
