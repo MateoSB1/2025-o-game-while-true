@@ -9,7 +9,6 @@ class ConSonido {
         audio.volume(volumenCant)
         return audio
     }
-    
     method play() { sonido.play() }
     method stop() { sonido.stop() }
     method volume(numero) { sonido.volume(numero) }
