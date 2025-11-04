@@ -2,9 +2,11 @@ import wollok.mirror.*
 import wollok.game.*
 import personaje.*
 import mapa.*
-import objetosAChocar.*
+import colisionables.*
 import contadores.*
 import pantalla.*
+import generadores.*
+import sonido.*
 
 const anchoJuego = 163
 const alturaJuego = 54
@@ -14,17 +16,15 @@ const posicionesSenderos = [5, 12, 19, 26, 33]
 const varGenerarColisionables = 25
 
 
-object juego {
-    const velocidadPaso = 0.7
-    const sonidoAmbiente = game.sound("ambiente_sound.wav")
+object juego inherits ConSonido(nombreSonido = "ambiente_sound.wav", volumenCant = 0.2) {
+
     
-    var velocidad = velocidadPaso
+    var velocidad = 0.7
     var comenzoAAvanzar = 0 
     var contadorPaso = 0
     var contadorPasoGenerador = 30
 
     method inicializar() {
-        sonidoAmbiente.volume(0.2)
         controladorMapa.inicializar(anchoJuego)
         controladorMapa.desiertos().forEach({ desierto => game.addVisual(desierto) })
         self.play()
@@ -33,20 +33,18 @@ object juego {
         game.addVisual(contadorManzanas)
         game.addVisual(contadorHerraduras)
 
-        keyboard.space().onPressDo({ self.comprobarEnterInicio() self.reiniciarJuego()}) 
+        keyboard.space().onPressDo({ self.comprobarEspacioInicio() self.reiniciarJuego()}) 
         keyboard.up().onPressDo({ if(pony.position().y() < game.height()-25) pony.moverArriba() })
         keyboard.down().onPressDo({ if(pony.position().y() > 10) pony.moverAbajo() })
 
         game.whenCollideDo(pony, { otro => self.ejecutarChocar(otro)})
     }
 
-    method comprobarEnterInicio() {
+    method comprobarEspacioInicio() {
         if(comenzoAAvanzar == 0){
             self.Empezar(1)
         }
     }
-
-    method inicializarVelocidad() {velocidad = velocidadPaso}
 
     method Empezar(tiempoTick) {
         pony.play()
@@ -56,7 +54,6 @@ object juego {
         game.removeVisual(pantallaFinal)
         game.removeVisual(pantallaPuntuacion)
         game.removeVisual(pantallaInicio)
-        self.inicializarVelocidad()
         comenzoAAvanzar = 1
         game.onTick(1, "movimiento", { self.avanzar()})        
     }
@@ -112,10 +109,9 @@ object juego {
 
         }
         game.schedule(1200, {objeto.stop()})
-
     }   
     method reiniciarJuego() {
-        if(pony.position().y() >= game.height()-10 or pony.perdi()){ 
+        if(pony.position().y() >= game.height()-10 or pony.muerto()){ 
             pony.reiniciarItems()
             pony.reposicionar() 
             generadorObjetos.limpiarTodo()
@@ -123,9 +119,5 @@ object juego {
             self.Empezar(1)
         }
     }
-    method play() { sonidoAmbiente.play() }
-    method stop() { sonidoAmbiente.stop() }
-    method loop() {sonidoAmbiente.shouldLoop(true)}
-
-
+    method loop() {sonido.shouldLoop(true)}
 } 

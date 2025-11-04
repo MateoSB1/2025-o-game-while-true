@@ -1,10 +1,8 @@
 import wollok.game.*
 import personaje.*
 import mapa.*
-import objetosAChocar.*
+import colisionables.*
 import juego.*
-
-
 
 program ponyGame {
     game.cellSize(celda)
