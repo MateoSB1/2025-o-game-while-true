@@ -11,7 +11,7 @@
 |--------|
 | 🧑‍💻 Ibañez Franco 
 | 🧑‍💻 Mateo Brancato 
-| 🧑‍💻 German Carapezza 
+| 🧑‍💻 F. German Carapezza 
 | 🧑‍💻 Dalia Morel 
 
 ---
