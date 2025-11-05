@@ -37,6 +37,8 @@ Si el Pony **choca contra un obstáculo**, el juego termina y se muestra tu **pu
 ## 📊 Diagrama de Clases
 
 
+![Diagrama de Clases](assets/diagramaDeClases.png)
+
 ## 🚀 Cómo Jugar
 
 1. **Clona** este repositorio
